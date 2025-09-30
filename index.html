@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .employee-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin: 0;
+      color: #333;
+    }
+    .card p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #1d72b8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Employee Management System</h1>
+  <div class="employee-container" id="employeeContainer"></div>
+  <h2>Total Salary: <span id="totalSalary"></span></h2>
+
+  <script>
+    // 1. Employees stored in an object (id as key)
+    let employees = {
+      101: { id: 101, name: "Alice", department: "HR", salary: 50000, address: { city: "Delhi" } },
+      102: { id: 102, name: "Bob", department: "IT", salary: 60000 },
+      103: { id: 103, name: "Charlie", department: "Finance", salary: 55000, address: { city: "Mumbai" } }
+    };
+
+    // 2. Function to render employee cards using destructuring & template literals
+    function renderEmployees(empObj) {
+      const container = document.getElementById("employeeContainer");
+      container.innerHTML = "";
+      for (let key in empObj) {
+        const { name, department, salary, address } = empObj[key]; // destructuring
+        const city = address?.city || "Not Provided"; // optional chaining
+        const card = `
+          <div class="card">
+            <h3>${name}</h3>
+            <p><span class="highlight">Department:</span> ${department}</p>
+            <p><span class="highlight">Salary:</span> ₹${salary}</p>
+            <p><span class="highlight">City:</span> ${city}</p>
+          </div>
+        `;
+        container.innerHTML += card;
+      }
+    }
+
+    // 3. Add a new employee using spread operator (non-mutating)
+    const newEmployee = { id: 104, name: "David", department: "Marketing", salary: 52000, address: { city: "Pune" } };
+    employees = { ...employees, [newEmployee.id]: newEmployee };
+
+    // 4. Function to calculate total salaries using rest parameter
+    function calculateTotalSalary(...salaries) {
+      return salaries.reduce((acc, curr) => acc + curr, 0);
+    }
+
+    // Render employees
+    renderEmployees(employees);
+
+    // 5. Show total salary dynamically
+    const total = calculateTotalSalary(
+      ...Object.values(employees).map(emp => emp.salary)
+    );
+    document.getElementById("totalSalary").textContent = `₹${total}`;
+  </script>
+</body>
+</html>
